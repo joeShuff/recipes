@@ -274,3 +274,35 @@ def test_bulk_shopping_lists(u1_s1, space_1, space_2, sle):
     with scopes_disabled():
         assert sle[0].shopping_lists.count() == 0
         assert sle[1].shopping_lists.count() == 0
+
+
+def test_note_and_priority(sle, u1_s1):
+    food = sle[0].food
+    r = u1_s1.post(reverse(LIST_URL), {
+        'food': {'id': food.id, 'name': food.name},
+        'amount': 1,
+    }, content_type='application/json')
+    assert r.status_code == 201
+    response = json.loads(r.content)
+    assert response['note'] == ''
+    assert response['priority'] == 'NORMAL'
+
+    r = u1_s1.post(reverse(LIST_URL), {
+        'food': {'id': food.id, 'name': food.name},
+        'amount': 1,
+        'note': 'oat, 2L',
+        'priority': 'URGENT',
+    }, content_type='application/json')
+    assert r.status_code == 201
+    response = json.loads(r.content)
+    assert response['note'] == 'oat, 2L'
+    assert response['priority'] == 'URGENT'
+
+    r = u1_s1.patch(reverse(DETAIL_URL, args={response['id']}), {'note': '', 'priority': 'OPTIONAL'}, content_type='application/json')
+    assert r.status_code == 200
+    response = json.loads(r.content)
+    assert response['note'] == ''
+    assert response['priority'] == 'OPTIONAL'
+
+    r = u1_s1.patch(reverse(DETAIL_URL, args={response['id']}), {'priority': 'SOMETIME'}, content_type='application/json')
+    assert r.status_code == 400

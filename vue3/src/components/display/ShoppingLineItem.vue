@@ -30,7 +30,12 @@
                     </span>
                 </div>
                 <div class="d-flex  flex-column flex-grow-1 align-self-center">
-                    {{ pluralString(shoppingListFood.food, (amounts.length > 1 ? 2 : amounts[0]?.amount ?? 1)) }} 
+                    <span>
+                        <i class="fa-solid fa-circle-exclamation text-error fa-fw me-1" v-if="priority == 'URGENT'" :title="$t('Urgent')"></i>
+                        {{ pluralString(shoppingListFood.food, (amounts.length > 1 ? 2 : amounts[0]?.amount ?? 1)) }}
+                        <small class="text-disabled ms-1" v-if="priority == 'OPTIONAL'">({{ $t('Optional') }})</small>
+                    </span>
+                    <span v-if="notes"><small class="font-italic">{{ notes }}</small></span>
                     <span v-if="infoRow"><small class="text-disabled">{{ infoRow }}</small></span>
                 </div>
             </div>
@@ -180,6 +185,28 @@ const amounts = computed((): ShoppingLineAmount[] => {
     }
 
     return unitAmounts
+})
+
+/**
+ * priority of the line: urgent if any open entry is urgent, optional only if every open entry is optional
+ */
+const priority = computed(() => {
+    const open = entries.value.filter(e => !e.checked)
+    const relevant = open.length > 0 ? open : entries.value
+    if (relevant.some(e => e.priority == 'URGENT')) {
+        return 'URGENT'
+    }
+    if (relevant.length > 0 && relevant.every(e => e.priority == 'OPTIONAL')) {
+        return 'OPTIONAL'
+    }
+    return 'NORMAL'
+})
+
+/**
+ * distinct notes of all entries of this line
+ */
+const notes = computed(() => {
+    return [...new Set(entries.value.map(e => (e.note ?? '').trim()).filter(n => n != ''))].join(' · ')
 })
 
 /**

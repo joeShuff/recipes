@@ -26,6 +26,13 @@
                 </v-number-input>
                 <v-model-select model="Unit" create v-model="editingObj.unit"></v-model-select>
                 <v-model-select model="Food" create v-model="editingObj.food"></v-model-select>
+                <v-text-field :label="$t('Note')" v-model="editingObj.note" maxlength="256" clearable></v-text-field>
+                <v-label>{{ $t('Priority') }}</v-label>
+                <v-btn-toggle v-model="editingObj.priority" mandatory divided border density="comfortable" class="d-flex">
+                    <v-btn value="OPTIONAL" class="flex-grow-1">{{ $t('Optional') }}</v-btn>
+                    <v-btn value="NORMAL" class="flex-grow-1">{{ $t('Normal') }}</v-btn>
+                    <v-btn value="URGENT" color="error" class="flex-grow-1">{{ $t('Urgent') }}</v-btn>
+                </v-btn-toggle>
             </v-form>
         </v-card-text>
     </model-editor-base>
@@ -69,7 +76,7 @@ onMounted(() => {
  * component specific state setup logic
  */
 function initializeEditor(){
-    setupState(props.item, props.itemId, {itemDefaults: props.itemDefaults})
+    setupState(props.item, props.itemId, {itemDefaults: {priority: 'NORMAL', ...props.itemDefaults} as ShoppingListEntry})
 }
 
 </script>

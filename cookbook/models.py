@@ -1339,6 +1339,14 @@ class ShoppingListEntry(ExportModelOperationsMixin('shopping_list_entry'), model
     completed_at = models.DateTimeField(null=True, blank=True)
     delay_until = models.DateTimeField(null=True, blank=True)
 
+    PRIORITY_OPTIONAL = 'OPTIONAL'
+    PRIORITY_NORMAL = 'NORMAL'
+    PRIORITY_URGENT = 'URGENT'
+    PRIORITIES = ((PRIORITY_OPTIONAL, _('Optional')), (PRIORITY_NORMAL, _('Normal')), (PRIORITY_URGENT, _('Urgent')),)
+
+    note = models.CharField(max_length=256, blank=True, default='')
+    priority = models.CharField(max_length=16, choices=PRIORITIES, default=PRIORITY_NORMAL)
+
     space = models.ForeignKey(Space, on_delete=models.CASCADE)
     objects = ScopedManager(space='space')
 

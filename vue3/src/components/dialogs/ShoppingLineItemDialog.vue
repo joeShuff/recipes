@@ -63,6 +63,11 @@
                                     {{ e.food.name }}
                                 </span>
                             </v-list-item-title>
+                            <v-list-item-subtitle v-if="e.priority == 'URGENT'" class="text-error font-weight-bold">
+                                <v-icon icon="fa-solid fa-circle-exclamation" size="small"></v-icon> {{ $t('Urgent') }}
+                            </v-list-item-subtitle>
+                            <v-list-item-subtitle v-if="e.priority == 'OPTIONAL'">{{ $t('Optional') }}</v-list-item-subtitle>
+                            <v-list-item-subtitle v-if="e.note" class="font-italic">{{ e.note }}</v-list-item-subtitle>
                             <v-list-item-subtitle v-if="e.completedAt">
                                 <v-icon icon="fa-solid fa-check" size="small" color="success"></v-icon>
                                 {{ $t('Completed') }} {{ DateTime.fromJSDate(e.completedAt).toLocaleString(DateTime.DATETIME_SHORT) }}

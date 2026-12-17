@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ShoppingListEntryPriority } from './ShoppingListEntry';
 import type { User } from './User';
 import {
     UserFromJSON,
@@ -151,6 +152,18 @@ export interface PatchedShoppingListEntry {
      * @memberof PatchedShoppingListEntry
      */
     mealplanId?: number;
+    /**
+     * free text note for this entry, e.g. a variation like "oat, 2L"
+     * @type {string}
+     * @memberof PatchedShoppingListEntry
+     */
+    note?: string;
+    /**
+     * OPTIONAL, NORMAL or URGENT
+     * @type {ShoppingListEntryPriority}
+     * @memberof PatchedShoppingListEntry
+     */
+    priority?: ShoppingListEntryPriority;
 }
 
 /**
@@ -186,6 +199,8 @@ export function PatchedShoppingListEntryFromJSONTyped(json: any, ignoreDiscrimin
         'completedAt': json['completed_at'] == null ? undefined : (new Date(json['completed_at'])),
         'delayUntil': json['delay_until'] == null ? undefined : (new Date(json['delay_until'])),
         'mealplanId': json['mealplan_id'] == null ? undefined : json['mealplan_id'],
+        'note': json['note'] == null ? undefined : json['note'],
+        'priority': json['priority'] == null ? undefined : json['priority'],
     };
 }
 
@@ -212,6 +227,8 @@ export function PatchedShoppingListEntryToJSONTyped(value?: Omit<PatchedShopping
         'completed_at': value['completedAt'] == null ? value['completedAt'] : value['completedAt'].toISOString(),
         'delay_until': value['delayUntil'] == null ? value['delayUntil'] : value['delayUntil'].toISOString(),
         'mealplan_id': value['mealplanId'],
+        'note': value['note'],
+        'priority': value['priority'],
     };
 }
 
