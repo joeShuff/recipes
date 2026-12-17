@@ -151,7 +151,21 @@ export interface ShoppingListEntry {
      * @memberof ShoppingListEntry
      */
     mealplanId?: number;
+    /**
+     * free text note for this entry, e.g. a variation like "oat, 2L"
+     * @type {string}
+     * @memberof ShoppingListEntry
+     */
+    note?: string;
+    /**
+     * OPTIONAL, NORMAL or URGENT
+     * @type {ShoppingListEntryPriority}
+     * @memberof ShoppingListEntry
+     */
+    priority?: ShoppingListEntryPriority;
 }
+
+export type ShoppingListEntryPriority = 'OPTIONAL' | 'NORMAL' | 'URGENT'
 
 /**
  * Check if a given object implements the ShoppingListEntry interface.
@@ -192,6 +206,8 @@ export function ShoppingListEntryFromJSONTyped(json: any, ignoreDiscriminator: b
         'completedAt': json['completed_at'] == null ? undefined : (new Date(json['completed_at'])),
         'delayUntil': json['delay_until'] == null ? undefined : (new Date(json['delay_until'])),
         'mealplanId': json['mealplan_id'] == null ? undefined : json['mealplan_id'],
+        'note': json['note'] == null ? undefined : json['note'],
+        'priority': json['priority'] == null ? undefined : json['priority'],
     };
 }
 
@@ -218,6 +234,8 @@ export function ShoppingListEntryToJSONTyped(value?: Omit<ShoppingListEntry, 'li
         'completed_at': value['completedAt'] == null ? value['completedAt'] : value['completedAt'].toISOString(),
         'delay_until': value['delayUntil'] == null ? value['delayUntil'] : value['delayUntil'].toISOString(),
         'mealplan_id': value['mealplanId'],
+        'note': value['note'],
+        'priority': value['priority'],
     };
 }
 
